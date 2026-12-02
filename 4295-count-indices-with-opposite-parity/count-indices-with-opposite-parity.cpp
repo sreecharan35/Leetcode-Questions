@@ -1,25 +1,17 @@
 class Solution {
 public:
     vector<int> countOppositeParity(vector<int>& nums) {
-        vector<int>v;
         int n=nums.size();
-        for(int i=0;i<n;i++){
+        vector<int>v(n);
+        int even=0;
+        int odd=0;
+        for(int i=n-1;i>=0;i--){
             if(nums[i]%2==1){
-                int count=0;
-                for(int j=i;j<n;j++){
-                    if(nums[j]%2==0){
-                        count++;
-                    }
-                }
-                v.push_back(count);
+                v[i]=even;
+                odd++;
             }else{
-                int counter=0;
-                for(int j=i;j<n;j++){
-                    if(nums[j]%2==1){
-                        counter++;
-                    }
-                }
-                v.push_back(counter);
+                v[i]=odd;
+                even++;
             }
         }
         return v;
