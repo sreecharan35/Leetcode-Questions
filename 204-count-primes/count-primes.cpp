@@ -4,7 +4,6 @@ public:
         if(n<=2){
             return 0;
         }
-        int count=0;
         vector<int>v(n+1,1);
         for(int i=2;i<=n;i++){
             if(v[i]){
@@ -13,8 +12,9 @@ public:
                 }
             }
         }
+        int count=0;
         for(int i=2;i<n;i++){
-            if(v[i]){
+            if(v[i]==1){
                 count++;
             }
         }
