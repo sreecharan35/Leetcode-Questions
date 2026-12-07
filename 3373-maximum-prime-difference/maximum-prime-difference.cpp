@@ -19,7 +19,7 @@ public:
                     low=min(low,i);
                 }
             }
-            cout<<high<<" "<<low<<endl;
+            // cout<<high<<" "<<low<<endl;
             return abs(high-low);
     }
 };
