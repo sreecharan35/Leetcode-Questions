@@ -7,8 +7,8 @@ public:
                 num=num/2;
                 count++;
             }else{
+                num=num-1;
                 count++;
-                num--;
             }
         }
         return count;
