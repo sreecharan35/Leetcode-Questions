@@ -10,15 +10,16 @@ public:
         return true;
     }
     int diagonalPrime(vector<vector<int>>& nums) {
-        int larPrime=INT_MIN;
-        for(int i=0;i<nums.size();i++){
-            if(isPrime(nums[i][i])){
-                larPrime=max(larPrime,nums[i][i]);
+        int n=nums.size();
+        int res=0;
+        for(int i=0;i<n;i++){
+            if(isPrime(nums[i][i]) and nums[i][i]>res ) {
+                res=nums[i][i];
             }
-            if(isPrime(nums[i][nums.size()-i-1])){
-                larPrime=max(larPrime,nums[i][nums.size()-i-1]);
+            if(nums[i][n-i-1]>res and isPrime(nums[i][n-i-1])){
+                res=nums[i][n-i-1];
             }
         }
-        return  larPrime==INT_MIN ? 0: larPrime;
+        return res;
     }
 };
