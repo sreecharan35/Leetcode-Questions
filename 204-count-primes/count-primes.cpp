@@ -12,7 +12,6 @@ public:
                     v[j]=false;
                 }
             }
-
         }
         return count;
     }
