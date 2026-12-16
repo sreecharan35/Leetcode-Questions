@@ -9,15 +9,14 @@ public:
         }
         return true;
     }
-
     int maximumPrimeDifference(vector<int>& nums) {
         int n=nums.size();
-        int mini=INT_MAX;
         int maxi=INT_MIN;
+        int mini=INT_MAX;
         for(int i=0;i<n;i++){
-            if(isPrime(nums[i])) {
-                mini=min(i,mini);
-                maxi=max(i,maxi);
+            if(isPrime(nums[i])){
+                maxi=max(maxi,i);
+                mini=min(mini,i);
             }
         }
         return abs(maxi-mini);
