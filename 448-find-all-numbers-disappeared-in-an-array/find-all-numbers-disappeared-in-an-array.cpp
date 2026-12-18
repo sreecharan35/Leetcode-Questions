@@ -1,15 +1,19 @@
 class Solution {
 public:
-    vector<int> findDisappearedNumbers(vector<int>& nums) {
-        sort(nums.begin(),nums.end());
-        vector<int>v;
-        set<int>s(nums.begin(),nums.end());
-        // int n=nums[nums.length()-1];
-        for(int i=1;i<=nums.size();i++){
-            if(s.find(i)==s.end()){
-                v.push_back(i);
+    vector<int> findDisappearedNumbers(vector<int>& v) {
+        int n=v.size();
+        vector<int>res;
+        for(int i:v){
+            int index=abs(i);
+            if(v[index-1]>0){
+                v[index-1]=v[index-1]*(-1);
             }
         }
-        return v;
+        for(int i=0;i<n;i++){
+            if(v[i]>0){
+                res.push_back(i+1);
+            }
+        }
+        return res;
     }
 };
