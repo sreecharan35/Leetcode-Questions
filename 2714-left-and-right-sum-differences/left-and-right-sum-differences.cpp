@@ -4,14 +4,14 @@ public:
         int n=nums.size();
         int prefix=0;
         int suffix=0;
-        for(int i=0;i<n;i++){
-            suffix+=nums[i];
+        for(int i:nums){
+            prefix+=i;
         }
         vector<int>v;
         for(int i=0;i<n;i++){
-            prefix+=nums[i];
-            v.push_back(abs(suffix-prefix));
-            suffix-=nums[i];
+            suffix+=nums[i];
+            v.push_back(abs(prefix-suffix));
+            prefix-=nums[i];
         }
         return v;
     }
