@@ -1,21 +1,12 @@
 class Solution {
 public:
     int gcdOfOddEvenSums(int n) {
-        long long odd=0;
-        long long even=0;
-        int i=1;
-        while(n--){
-            if(i%2==0){
-                even+=i;
-            }else{
-                odd+=i;
-            }
+        int odd=0;
+        int even=0;
+        for(int i=1;i<=2*n;i++){
+            if(i%2==0) even+=i;
+            else odd+=i;
         }
-        long long gcd=__gcd(odd,even);
-        return gcd;
-
-        // or just 
-        // return n;
+        return gcd(odd,even);
     }
-
 };
