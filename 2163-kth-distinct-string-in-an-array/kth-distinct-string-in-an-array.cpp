@@ -11,11 +11,11 @@ public:
         for(string i:arr){
             if(mp[i]==1){
                 k--;
-                if(k==0){
+                
+                
+            }if(k==0){
                     return i;
                 }
-                
-            }
         }
         return "";
         
